@@ -30,7 +30,9 @@ The implementation order is deliberate: finish and verify the menu/settings shel
 - [x] Typed world entities with explicit parent/child hierarchy
 - [x] Metre-based AABB geometry and static overlap checks
 - [x] Placement validation: unique IDs, hierarchy, parent containment and sibling collision
-- [ ] Serialization contracts and deterministic save/load
+- [x] Versioned binary world serialization with deterministic entity ordering
+- [x] Load-time validation of entity hierarchy, bounds and collisions
+- [ ] Crash-safe save replacement, save slots and migration tooling
 - [ ] Simulation commands, events and fixed-step world systems
 - [ ] World coordinate system, grid and build zones
 - [ ] Building, floor, room and equipment editing/placement UI

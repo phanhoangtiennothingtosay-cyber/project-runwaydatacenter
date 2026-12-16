@@ -43,6 +43,14 @@ target_link_libraries(runway_world
     PUBLIC runway_engine runway_build_options
 )
 
+add_library(runway_persistence
+    src/persistence/WorldSerializer.cpp
+)
+target_include_directories(runway_persistence PUBLIC include)
+target_link_libraries(runway_persistence
+    PUBLIC runway_world runway_build_options
+)
+
 add_library(runway_settings
     src/settings/Settings.cpp
 )
@@ -101,6 +109,7 @@ if(RUNWAY_FETCH_SDL)
             PRIVATE
                 runway_engine
                 runway_world
+                runway_persistence
                 runway_presentation
                 SDL3::SDL3
         )
@@ -111,6 +120,7 @@ if(RUNWAY_FETCH_SDL)
         target_link_libraries(runway_sim
             PRIVATE
                 runway_engine
+                runway_persistence
                 runway_presentation
                 SDL3::SDL3
         )
@@ -130,7 +140,7 @@ if(RUNWAY_BUILD_TESTS)
             runway_engine
             runway_settings
             runway_ui_state
-            runway_world
+            runway_persistence
             runway_build_options
     )
     add_test(NAME runway_unit_tests COMMAND runway_tests)

@@ -86,6 +86,7 @@ Official references:
 | ai_simulation | Model configuration, training/inference resource estimation |
 | presentation | HUD, menus, dashboards, view models and touch interaction |
 | world | Entity hierarchy, containment, build areas and world ownership |
+| persistence | Versioned world snapshots, deterministic entity ordering and load validation |
 | physics | Metre-based bounds, static overlap and placement validation |
 | platform | SDL3 integration, Android lifecycle, device capabilities, storage and platform adapters |
 | rendering | Renderer frontend, render resources, and replaceable graphics backends |

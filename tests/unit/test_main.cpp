@@ -1,6 +1,7 @@
 #include "runway/core/SimulationClock.hpp"
 #include "runway/core/Uuid.hpp"
 #include "runway/physics/Aabb.hpp"
+#include "runway/persistence/WorldSerializer.hpp"
 #include "runway/settings/Settings.hpp"
 #include "runway/simulation/Simulation.hpp"
 #include "runway/ui/MenuController.hpp"
@@ -11,6 +12,7 @@
 #include <exception>
 #include <filesystem>
 #include <iostream>
+#include <fstream>
 #include <stdexcept>
 #include <string_view>
 
@@ -263,6 +265,81 @@ void test_world_hierarchy_and_placement() {
             "Server should be removable after its components");
 }
 
+void test_world_save_load_round_trip() {
+    using namespace runway;
+
+    const auto root = std::filesystem::temp_directory_path() / "project-runway-world-test";
+    const auto save_path = root / "world.rwdc";
+    std::error_code error;
+    std::filesystem::remove_all(root, error);
+
+    world::World original{{{0.0, 0.0, 0.0}, {500.0, 60.0, 500.0}}};
+    const auto plot_id = uuid("30000000-0000-6000-8000-000000000001");
+    const auto building_id = uuid("30000000-0000-6000-8000-000000000002");
+    const auto floor_id = uuid("30000000-0000-6000-8000-000000000003");
+
+    require(original.add_entity({
+        plot_id,
+        world::EntityKind::LandPlot,
+        {{0.0, 0.0, 0.0}, {100.0, 30.0, 100.0}},
+        std::nullopt,
+        true
+    }) == world::WorldError::None, "Save fixture land plot should be valid");
+
+    require(original.add_entity({
+        building_id,
+        world::EntityKind::Building,
+        {{10.0, 0.0, 10.0}, {90.0, 20.0, 90.0}},
+        plot_id,
+        true
+    }) == world::WorldError::None, "Save fixture building should be valid");
+
+    require(original.add_entity({
+        floor_id,
+        world::EntityKind::Floor,
+        {{10.0, 0.0, 10.0}, {90.0, 20.0, 90.0}},
+        building_id,
+        true
+    }) == world::WorldError::None, "Save fixture floor should be valid");
+
+    require(persistence::WorldSerializer::save(original, save_path) ==
+                persistence::WorldSerializationError::None,
+            "World should save successfully");
+
+    const auto restored = persistence::WorldSerializer::load(save_path);
+    require(restored.error == persistence::WorldSerializationError::None,
+            "Saved world should load successfully");
+    require(restored.world.has_value(), "Successful load should contain a world");
+    require(restored.world->entity_count() == original.entity_count(),
+            "Save/load should preserve the entity count");
+
+    const auto* restored_building = restored.world->find(building_id);
+    require(restored_building != nullptr, "Restored building should be queryable");
+    require(restored_building->parent_id.has_value() &&
+                *restored_building->parent_id == plot_id,
+            "Save/load should preserve entity parent relationships");
+
+    std::filesystem::remove_all(root, error);
+}
+
+void test_world_save_rejects_unknown_version() {
+    const auto path = std::filesystem::temp_directory_path() /
+        "project-runway-unknown-world-version.rwdc";
+
+    {
+        std::ofstream output(path, std::ios::binary | std::ios::trunc);
+        const char header[] = {'R', 'W', 'D', 'C', 2, 0, 0, 0};
+        output.write(header, static_cast<std::streamsize>(sizeof(header)));
+    }
+
+    const auto loaded = runway::persistence::WorldSerializer::load(path);
+    require(loaded.error == runway::persistence::WorldSerializationError::UnsupportedVersion,
+            "Unknown world save version must be rejected");
+
+    std::error_code error;
+    std::filesystem::remove(path, error);
+}
+
 void test_world_rejects_invalid_hierarchy_and_bounds() {
     using namespace runway;
 
@@ -327,6 +404,8 @@ int main() {
         test_aabb_geometry();
         test_world_hierarchy_and_placement();
         test_world_rejects_invalid_hierarchy_and_bounds();
+        test_world_save_load_round_trip();
+        test_world_save_rejects_unknown_version();
     } catch (const std::exception& error) {
         std::cerr << "Test failure: " << error.what() << '\n';
         return 1;

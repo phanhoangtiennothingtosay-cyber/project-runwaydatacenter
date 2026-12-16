@@ -1,5 +1,7 @@
 #include "runway/world/World.hpp"
 
+#include <algorithm>
+
 namespace runway::world {
 
 World::World(physics::Aabb world_bounds)
@@ -69,6 +71,28 @@ WorldError World::remove_entity(const core::Uuid& id) {
 const WorldEntity* World::find(const core::Uuid& id) const noexcept {
     const auto iterator = entities_.find(id);
     return iterator == entities_.end() ? nullptr : &iterator->second;
+}
+
+std::vector<WorldEntity> World::entities() const {
+    std::vector<WorldEntity> result;
+    result.reserve(entities_.size());
+
+    for (const auto& [id, entity] : entities_) {
+        (void)id;
+        result.push_back(entity);
+    }
+
+    // EntityKind is ordered parent-before-child; UUID bytes make sibling order
+    // deterministic across runs regardless of unordered_map iteration order.
+    std::sort(result.begin(), result.end(), [](const WorldEntity& left, const WorldEntity& right) {
+        if (left.kind != right.kind) {
+            return static_cast<unsigned int>(left.kind) <
+                   static_cast<unsigned int>(right.kind);
+        }
+        return left.id.bytes() < right.id.bytes();
+    });
+
+    return result;
 }
 
 std::size_t World::entity_count() const noexcept {

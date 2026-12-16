@@ -50,6 +50,7 @@ public:
     [[nodiscard]] WorldError remove_entity(const core::Uuid& id);
 
     [[nodiscard]] const WorldEntity* find(const core::Uuid& id) const noexcept;
+    [[nodiscard]] std::vector<WorldEntity> entities() const;
     [[nodiscard]] std::size_t entity_count() const noexcept;
     [[nodiscard]] const physics::Aabb& bounds() const noexcept;
 
