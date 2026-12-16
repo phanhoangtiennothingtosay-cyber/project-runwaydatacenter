@@ -6,55 +6,62 @@ Project Runway: Data Center is a mobile-first business and infrastructure simula
 
 > **Revenue is optional. Electricity bills are not.**
 
-## Project status
+## Current milestone — Menu and settings
 
-This repository currently contains the initial C++20 architecture scaffold. It is a foundation for development, not a playable game yet.
+The project now has an SDL3 application shell with a responsive main menu and settings screen. This is the first playable interface milestone; the campaign simulation and 3D world are not implemented yet.
 
-### Design principles
+### Implemented in this milestone
+- SDL3 3.4.22 pinned through CMake FetchContent
+- Responsive 16:9 menu with letterboxed scaling
+- New campaign preview, disabled load slot, settings and exit confirmation
+- Mouse/touch input and basic keyboard navigation
+- Fullscreen, VSync, graphics preset, UI scale preference and FPS counter settings
+- Settings persistence through SDL's per-application preferences directory
+- Portable settings and menu state modules, separated from SDL rendering
+
+Graphics preset and UI scale are stored for the adaptive 3D renderer and in-game HUD milestones. Fullscreen and VSync are applied by the SDL3 application shell.
+
+## Design principles
 
 - **Modular by design:** small components, explicit interfaces, and isolated responsibilities.
-- **Simulation first:** business rules and simulation state remain independent of the rendering backend.
+- **Simulation first:** business rules and simulation state remain independent of SDL3 and graphics APIs.
 - **Android first:** target a broad range of Android devices with adaptive quality and performance.
-- **SDL3 selected:** use SDL3 for cross-platform platform and multimedia integration while keeping the 3D renderer replaceable.
-- **Portable core:** keep platform-specific code behind interfaces so other platforms, including a future iOS/Metal backend, can be added.
-- **Data-driven content:** hardware catalogs, balance values, and other content should live outside engine code.
-- **Testable systems:** core simulation rules should be testable without a GPU or Android device.
+- **SDL3 selected:** use SDL3 for platform, input, window and multimedia integration.
+- **Portable core:** platform-specific code stays behind interfaces so a future iOS/Metal path can be added.
+- **Data-driven hardware:** each historical hardware product is a separate record under data/hardware/.
+- **Testable systems:** core simulation and settings rules are testable without a GPU.
 
-## Planned systems
+## Planned game systems
 
-- Server assembly and hardware compatibility
-- Data center construction, racks, power, cooling, and networking
-- IPv4/IPv6 addressing and IP address management
-- Hosting, VPS, dedicated servers, cloud, GPU, and AI services
-- Companies, subsidiaries, employees, contracts, and customers
-- Accounting, taxation, operating costs, and cash flow
-- Historical hardware progression through 2019
-- Adaptive rendering and mobile touch interfaces
+The historical hardware catalogue is inclusive through 2019-12-31 and explicitly includes server CPUs, GPUs/accelerators, RAM, HDDs, SSDs, storage controllers, complete systems and supporting components. See docs/HARDWARE_CATALOG_SPEC.md.
 
-## Repository layout
+The full sequence is recorded in docs/ROADMAP.md. The main next milestones are the simulation world/physics foundation, then the historical hardware catalogue and server assembly.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for module boundaries and dependency rules, and [docs/ROADMAP.md](docs/ROADMAP.md) for the staged implementation plan.
-
-## Build the native development target
+## Build
 
 Requirements:
 - CMake 3.22 or newer
-- A C++20 compiler
+- A C and C++20 compiler
+- Git (CMake fetches the pinned SDL3 source)
 
-```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-cmake --build build
+~~~bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
 ctest --test-dir build --output-on-failure
-```
+~~~
 
-Run the scaffold executable:
+Run the native game shell:
 
-```bash
+~~~bash
 ./build/runway_sim
-```
+~~~
 
-The native executable is a development and test harness. SDL3 integration, Android packaging, and concrete graphics backends will be added in later stages.
+On Windows, the executable may be under the active configuration directory, such as build/Release/.
+
+## Status and limitations
+
+The current milestone is a native SDL3 menu shell. The campaign setup is explicitly a preview only; no fake save game is created. The graphics quality and UI scale values are persisted for later renderer/HUD integration. Android packaging, in-game audio, the physical world, and the 3D renderer still need implementation and device validation.
 
 ## License
 
-Licensed under the [Apache License 2.0](LICENSE).
+Licensed under the Apache License 2.0 (LICENSE).
