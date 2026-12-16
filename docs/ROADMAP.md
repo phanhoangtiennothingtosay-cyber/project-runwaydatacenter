@@ -18,9 +18,12 @@ The implementation order is deliberate: finish and verify the menu/settings shel
 - [x] Settings screen and reset-to-defaults action
 - [x] Persist settings in the platform preferences directory
 - [x] Apply fullscreen and VSync settings
-- [ ] Verify native builds and tests on CI
-- [ ] Validate touch layout on a real Android device
+- [x] Verify native SDL3 build and unit tests on CI (2026-12-16)
+- [ ] Package the menu as an Android APK and verify an ARM64 build
+- [ ] Validate touch layout and Android lifecycle on a real device
 - [ ] Add audio controls once the audio subsystem exists
+
+**Gate:** Do not start Phase 2 until the Android menu package is buildable and its touch/lifecycle behavior is validated. The native Linux build alone does not close this phase.
 
 ## Phase 2 — Simulation and physical world
 - Stable IDs and serialization contracts
