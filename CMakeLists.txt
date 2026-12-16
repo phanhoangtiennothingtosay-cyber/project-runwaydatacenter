@@ -49,8 +49,14 @@ target_link_libraries(runway_ui_state
 
 if(RUNWAY_FETCH_SDL)
     # Pin SDL3 instead of following the moving main branch.
-    set(SDL_SHARED OFF CACHE BOOL "" FORCE)
-    set(SDL_STATIC ON CACHE BOOL "" FORCE)
+    if(ANDROID)
+        # SDLActivity loads libSDL3.so before libmain.so.
+        set(SDL_SHARED ON CACHE BOOL "" FORCE)
+        set(SDL_STATIC OFF CACHE BOOL "" FORCE)
+    else()
+        set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+        set(SDL_STATIC ON CACHE BOOL "" FORCE)
+    endif()
     set(SDL_TESTS OFF CACHE BOOL "" FORCE)
     set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)
     set(SDL_INSTALL OFF CACHE BOOL "" FORCE)
@@ -75,15 +81,29 @@ if(RUNWAY_FETCH_SDL)
             runway_build_options
     )
 
-    add_executable(runway_sim
-        src/app/main.cpp
-    )
-    target_link_libraries(runway_sim
-        PRIVATE
-            runway_engine
-            runway_presentation
-            SDL3::SDL3
-    )
+    if(ANDROID)
+        # SDLActivity.java loads this shared object as "main" and calls SDL_main.
+        add_library(main SHARED
+            src/app/main.cpp
+        )
+        set_target_properties(main PROPERTIES OUTPUT_NAME "main")
+        target_link_libraries(main
+            PRIVATE
+                runway_engine
+                runway_presentation
+                SDL3::SDL3
+        )
+    else()
+        add_executable(runway_sim
+            src/app/main.cpp
+        )
+        target_link_libraries(runway_sim
+            PRIVATE
+                runway_engine
+                runway_presentation
+                SDL3::SDL3
+        )
+    endif()
 else()
     message(STATUS "SDL3 fetch disabled: only portable core/settings tests will be built.")
 endif()

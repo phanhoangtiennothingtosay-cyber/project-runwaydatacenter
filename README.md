@@ -60,7 +60,7 @@ On Windows, the executable may be under the active configuration directory, such
 
 ## Status and limitations
 
-The current milestone is a native SDL3 menu shell. The campaign setup is explicitly a preview only; no fake save game is created. The graphics quality and UI scale values are persisted for later renderer/HUD integration. Android packaging, in-game audio, the physical world, and the 3D renderer still need implementation and device validation.
+The current milestone is a native SDL3 menu shell with an Android ARM64 application host under `platform/android/`. The campaign setup is explicitly a preview only; no fake save game is created. The graphics quality and UI scale values are persisted for later renderer/HUD integration. The Android APK still needs CI verification and real-device lifecycle/touch validation. In-game audio, the physical world, and the 3D renderer remain unimplemented.
 
 ## License
 
