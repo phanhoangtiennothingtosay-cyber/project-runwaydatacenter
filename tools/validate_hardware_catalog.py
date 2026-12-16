@@ -52,7 +52,7 @@ def load_json(path: Path) -> Any:
 
 def date_bounds(value: str) -> tuple[date, date]:
     """Return inclusive start/end bounds for YYYY, YYYY-MM, YYYY-MM-DD or YYYY-Qn."""
-    quarter_match = re.fullmatch(r"(\\d{4})-Q([1-4])", value)
+    quarter_match = re.fullmatch(r"(\d{4})-Q([1-4])", value)
     if quarter_match:
         year = int(quarter_match.group(1))
         quarter = int(quarter_match.group(2))
@@ -62,18 +62,18 @@ def date_bounds(value: str) -> tuple[date, date]:
             year, last_month, calendar.monthrange(year, last_month)[1]
         )
 
-    month_match = re.fullmatch(r"(\\d{4})-(\\d{2})", value)
+    month_match = re.fullmatch(r"(\d{4})-(\d{2})", value)
     if month_match:
         year = int(month_match.group(1))
         month = int(month_match.group(2))
         return date(year, month, 1), date(year, month, calendar.monthrange(year, month)[1])
 
-    day_match = re.fullmatch(r"(\\d{4})-(\\d{2})-(\\d{2})", value)
+    day_match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", value)
     if day_match:
         parsed = date.fromisoformat(value)
         return parsed, parsed
 
-    year_match = re.fullmatch(r"(\\d{4})", value)
+    year_match = re.fullmatch(r"(\d{4})", value)
     if year_match:
         year = int(year_match.group(1))
         return date(year, 1, 1), date(year, 12, 31)
@@ -102,6 +102,7 @@ def validate() -> int:
     seen_ids: set[str] = set()
     seen_paths: set[str] = set()
     indexed_paths: set[Path] = set()
+    cutoff_date = date.fromisoformat(CUTOFF)
 
     for item in records:
         if not isinstance(item, dict):
@@ -151,7 +152,6 @@ def validate() -> int:
         if missing_lifecycle:
             fail(f"{relative_path}: lifecycle missing keys: {sorted(missing_lifecycle)}")
 
-        cutoff_date = date.fromisoformat(CUTOFF)
         for date_key in ("market_available_from", "market_available_by"):
             date_value = lifecycle.get(date_key)
             if date_value is not None:
@@ -194,6 +194,6 @@ def validate() -> int:
 if __name__ == "__main__":
     try:
         validate()
-    except ValueError as error:
+    except (ValueError, TypeError, KeyError) as error:
         print(f"Hardware catalogue validation failed: {error}", file=sys.stderr)
         sys.exit(1)
