@@ -2,11 +2,13 @@
 
 namespace runway::presentation {
 
-// Architectural boundary only. A concrete graphics backend is intentionally
-// not selected in the initial scaffold.
+// Backend-neutral renderer contract.
+// Concrete implementations may use SDL3 integration with OpenGL ES, Vulkan,
+// SDL_GPU, or another validated backend. SDL3 itself belongs in platform/
+// presentation adapters, never in the simulation core.
 //
-// Future implementations should consume presentation data and must not own
-// or mutate simulation/business state.
+// Implementations consume presentation data and must not own or mutate
+// simulation/business state.
 class IRenderer {
 public:
     virtual ~IRenderer() = default;

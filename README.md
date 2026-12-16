@@ -15,6 +15,7 @@ This repository currently contains the initial C++20 architecture scaffold. It i
 - **Modular by design:** small components, explicit interfaces, and isolated responsibilities.
 - **Simulation first:** business rules and simulation state remain independent of the rendering backend.
 - **Android first:** target a broad range of Android devices with adaptive quality and performance.
+- **SDL3 selected:** use SDL3 for cross-platform platform and multimedia integration while keeping the 3D renderer replaceable.
 - **Portable core:** keep platform-specific code behind interfaces so other platforms, including a future iOS/Metal backend, can be added.
 - **Data-driven content:** hardware catalogs, balance values, and other content should live outside engine code.
 - **Testable systems:** core simulation rules should be testable without a GPU or Android device.
@@ -52,7 +53,7 @@ Run the scaffold executable:
 ./build/runway_sim
 ```
 
-The native executable is a development and test harness. Android packaging and the graphics backend will be added in later stages.
+The native executable is a development and test harness. SDL3 integration, Android packaging, and concrete graphics backends will be added in later stages.
 
 ## License
 
