@@ -100,6 +100,7 @@ if(RUNWAY_FETCH_SDL)
         target_link_libraries(main
             PRIVATE
                 runway_engine
+                runway_world
                 runway_presentation
                 SDL3::SDL3
         )
