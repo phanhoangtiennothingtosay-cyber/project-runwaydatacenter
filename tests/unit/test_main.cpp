@@ -1,14 +1,18 @@
 #include "runway/core/SimulationClock.hpp"
+#include "runway/core/Uuid.hpp"
+#include "runway/physics/Aabb.hpp"
 #include "runway/settings/Settings.hpp"
 #include "runway/simulation/Simulation.hpp"
 #include "runway/ui/MenuController.hpp"
 #include "runway/ui/MenuLayout.hpp"
+#include "runway/world/World.hpp"
 
 #include <chrono>
 #include <exception>
 #include <filesystem>
 #include <iostream>
 #include <stdexcept>
+#include <string_view>
 
 namespace {
 
@@ -16,6 +20,14 @@ void require(bool condition, const char* message) {
     if (!condition) {
         throw std::runtime_error(message);
     }
+}
+
+runway::core::Uuid uuid(std::string_view value) {
+    const auto parsed = runway::core::Uuid::parse(value);
+    if (!parsed.has_value()) {
+        throw std::runtime_error("Test fixture contains an invalid UUID");
+    }
+    return *parsed;
 }
 
 void test_clock_advances_fixed_steps() {
@@ -116,6 +128,192 @@ void test_menu_navigation_and_settings() {
             "New campaign should open the campaign preview");
 }
 
+void test_uuid_parse_and_v6_generation() {
+    using runway::core::Uuid;
+
+    const auto parsed = Uuid::parse("1e000000-0000-6000-8000-000000000001");
+    require(parsed.has_value(), "Canonical UUID should parse");
+    require(parsed->version() == 6U, "Fixture must be UUID version 6");
+    require(parsed->has_rfc4122_variant(), "Fixture must use the RFC UUID variant");
+    require(parsed->to_string() == "1e000000-0000-6000-8000-000000000001",
+            "UUID formatting should be canonical and lowercase");
+    require(!Uuid::parse("not-a-uuid").has_value(), "Malformed UUID must be rejected");
+
+    const Uuid generated = Uuid::generate_v6();
+    require(generated.version() == 6U, "Generated identifier must be UUIDv6");
+    require(generated.has_rfc4122_variant(), "Generated UUID must use the RFC variant");
+    require(!generated.is_nil(), "Generated UUID must not be nil");
+}
+
+void test_aabb_geometry() {
+    using runway::math::Vec3;
+    using runway::physics::Aabb;
+
+    const Aabb first{{0.0, 0.0, 0.0}, {10.0, 10.0, 10.0}};
+    const Aabb overlapping{{9.0, 0.0, 0.0}, {15.0, 5.0, 5.0}};
+    const Aabb adjacent{{10.0, 0.0, 0.0}, {20.0, 10.0, 10.0}};
+    const Aabb outside{{11.0, 0.0, 0.0}, {20.0, 10.0, 10.0}};
+
+    require(first.is_valid(), "Positive finite AABB should be valid");
+    require(first.intersects(overlapping), "Overlapping AABBs should intersect");
+    require(!first.intersects(adjacent), "Face-touching AABBs should not intersect");
+    require(first.contains(Aabb{{1.0, 1.0, 1.0}, {9.0, 9.0, 9.0}}),
+            "AABB should contain a smaller AABB");
+    require(!first.contains(outside), "AABB should reject a partly outside AABB");
+
+    const Vec3 dimensions = first.size();
+    require(dimensions == Vec3{10.0, 10.0, 10.0}, "AABB size should be measured correctly");
+}
+
+void test_world_hierarchy_and_placement() {
+    using namespace runway;
+
+    const physics::Aabb world_bounds{{0.0, 0.0, 0.0}, {1000.0, 100.0, 1000.0}};
+    world::World game_world{world_bounds};
+
+    const auto plot_id = uuid("10000000-0000-6000-8000-000000000001");
+    const auto building_id = uuid("10000000-0000-6000-8000-000000000002");
+    const auto adjacent_building_id = uuid("10000000-0000-6000-8000-000000000003");
+    const auto floor_id = uuid("10000000-0000-6000-8000-000000000004");
+    const auto room_id = uuid("10000000-0000-6000-8000-000000000005");
+    const auto rack_id = uuid("10000000-0000-6000-8000-000000000006");
+    const auto server_id = uuid("10000000-0000-6000-8000-000000000007");
+    const auto component_id = uuid("10000000-0000-6000-8000-000000000008");
+
+    require(game_world.add_entity({
+        plot_id,
+        world::EntityKind::LandPlot,
+        {{0.0, 0.0, 0.0}, {100.0, 30.0, 100.0}},
+        std::nullopt,
+        true
+    }) == world::WorldError::None, "Land plot should be placed in the world");
+
+    require(game_world.add_entity({
+        building_id,
+        world::EntityKind::Building,
+        {{5.0, 0.0, 5.0}, {45.0, 20.0, 45.0}},
+        plot_id,
+        true
+    }) == world::WorldError::None, "Building should be placed inside the land plot");
+
+    require(game_world.add_entity({
+        uuid("10000000-0000-6000-8000-000000000009"),
+        world::EntityKind::Building,
+        {{40.0, 0.0, 10.0}, {60.0, 20.0, 30.0}},
+        plot_id,
+        true
+    }) == world::WorldError::Collision, "Overlapping buildings should be rejected");
+
+    require(game_world.add_entity({
+        adjacent_building_id,
+        world::EntityKind::Building,
+        {{45.0, 0.0, 5.0}, {80.0, 20.0, 45.0}},
+        plot_id,
+        true
+    }) == world::WorldError::None, "Buildings may share a boundary without overlap");
+
+    require(game_world.add_entity({
+        floor_id,
+        world::EntityKind::Floor,
+        {{5.0, 0.0, 5.0}, {45.0, 20.0, 45.0}},
+        building_id,
+        true
+    }) == world::WorldError::None, "Floor should belong to a building");
+
+    require(game_world.add_entity({
+        room_id,
+        world::EntityKind::Room,
+        {{5.0, 0.0, 5.0}, {45.0, 10.0, 45.0}},
+        floor_id,
+        true
+    }) == world::WorldError::None, "Room should belong to a floor");
+
+    require(game_world.add_entity({
+        rack_id,
+        world::EntityKind::Rack,
+        {{5.0, 0.0, 5.0}, {10.0, 8.0, 10.0}},
+        room_id,
+        true
+    }) == world::WorldError::None, "Rack should be placed inside a room");
+
+    require(game_world.add_entity({
+        server_id,
+        world::EntityKind::Server,
+        {{5.1, 0.1, 5.1}, {9.9, 7.9, 9.9}},
+        rack_id,
+        true
+    }) == world::WorldError::None, "Server should be installed inside a rack");
+
+    require(game_world.add_entity({
+        component_id,
+        world::EntityKind::HardwareComponent,
+        {{5.2, 0.2, 5.2}, {6.0, 1.0, 6.0}},
+        server_id,
+        true
+    }) == world::WorldError::None, "Hardware component should belong to a server");
+
+    require(game_world.entity_count() == 8U,
+            "Only successfully placed entities should be stored");
+    require(game_world.find(server_id) != nullptr, "Placed server should be queryable");
+    require(game_world.remove_entity(rack_id) == world::WorldError::HasChildren,
+            "Parent cannot be removed while it contains a server");
+    require(game_world.remove_entity(component_id) == world::WorldError::None,
+            "Leaf component should be removable");
+    require(game_world.remove_entity(server_id) == world::WorldError::None,
+            "Server should be removable after its components");
+}
+
+void test_world_rejects_invalid_hierarchy_and_bounds() {
+    using namespace runway;
+
+    world::World game_world{{{0.0, 0.0, 0.0}, {100.0, 30.0, 100.0}}};
+    const auto plot_id = uuid("20000000-0000-6000-8000-000000000001");
+    const auto room_id = uuid("20000000-0000-6000-8000-000000000002");
+
+    require(game_world.add_entity({
+        plot_id,
+        world::EntityKind::LandPlot,
+        {{0.0, 0.0, 0.0}, {50.0, 20.0, 50.0}},
+        std::nullopt,
+        true
+    }) == world::WorldError::None, "Land plot fixture should be valid");
+
+    require(game_world.add_entity({
+        room_id,
+        world::EntityKind::Room,
+        {{5.0, 0.0, 5.0}, {20.0, 5.0, 20.0}},
+        plot_id,
+        true
+    }) == world::WorldError::InvalidHierarchy,
+            "Room cannot be attached directly to a land plot");
+
+    require(game_world.add_entity({
+        uuid("20000000-0000-6000-8000-000000000003"),
+        world::EntityKind::Building,
+        {{40.0, 0.0, 40.0}, {60.0, 10.0, 60.0}},
+        plot_id,
+        true
+    }) == world::WorldError::OutsideParentBounds,
+            "Building must fit inside the land plot");
+
+    require(game_world.add_entity({
+        uuid("20000000-0000-6000-8000-000000000004"),
+        world::EntityKind::Building,
+        {{10.0, 0.0, 10.0}, {10.0, 10.0, 20.0}},
+        plot_id,
+        true
+    }) == world::WorldError::InvalidBounds,
+            "Zero-width building bounds must be rejected");
+
+    require(game_world.add_entity({
+        core::Uuid{},
+        world::EntityKind::Building,
+        {{1.0, 0.0, 1.0}, {5.0, 5.0, 5.0}},
+        plot_id,
+        true
+    }) == world::WorldError::NilId, "Nil entity ID must be rejected");
+}
+
 } // namespace
 
 int main() {
@@ -125,6 +323,10 @@ int main() {
         test_simulation_counts_ticks();
         test_settings_round_trip();
         test_menu_navigation_and_settings();
+        test_uuid_parse_and_v6_generation();
+        test_aabb_geometry();
+        test_world_hierarchy_and_placement();
+        test_world_rejects_invalid_hierarchy_and_bounds();
     } catch (const std::exception& error) {
         std::cerr << "Test failure: " << error.what() << '\n';
         return 1;

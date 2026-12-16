@@ -37,7 +37,7 @@ Platform and persistence ports
   Files / Storage / Device capabilities
 ```
 
-The diagram is conceptual. The current scaffold implements only a small simulation clock, simulation coordinator, and renderer interface. SDL3 integration has been selected but is not yet implemented in the build.
+The diagram is conceptual. The repository now contains the SDL3 menu/settings shell, a portable simulation clock, UUIDv6 identity primitives, and the first world/placement model. The dynamic physical simulation and 3D renderer are still under development.
 
 ## 3. Dependency rules
 
@@ -71,8 +71,8 @@ Official references:
 
 | Module | Responsibility |
 | --- | --- |
-| core | IDs, units, errors, events, simulation time, common primitives |
-| simulation | World state, tick scheduling, system orchestration |
+| core | UUID IDs, units, errors, events, simulation time, common primitives |
+| simulation | Tick scheduling and system orchestration |
 | hardware | Product catalog, component specifications, compatibility |
 | server_assembly | Chassis, motherboard, CPU, memory, storage, power and thermal validation |
 | infrastructure | Buildings, rooms, racks, power, UPS, generators, cooling |
@@ -85,24 +85,34 @@ Official references:
 | research | Technology progression, unlocks and development |
 | ai_simulation | Model configuration, training/inference resource estimation |
 | presentation | HUD, menus, dashboards, view models and touch interaction |
+| world | Entity hierarchy, containment, build areas and world ownership |
+| physics | Metre-based bounds, static overlap and placement validation |
 | platform | SDL3 integration, Android lifecycle, device capabilities, storage and platform adapters |
 | rendering | Renderer frontend, render resources, and replaceable graphics backends |
 
 These are domain boundaries, not a mandate to create empty code for every future feature immediately.
 
-## 6. Shared resource allocation
+## 6. World and static placement foundation
+
+The world module owns typed entities: land plots, buildings, floors, rooms, racks, servers and hardware components. Each entity has a stable UUID and metre-based axis-aligned bounds, with Y as the vertical axis.
+
+Placement validates ID uniqueness, parent/child type rules, containment within the parent, and overlap with blocking siblings. Face-touching bounds are permitted, allowing adjacent objects without a false collision. The physics module contains pure geometry and has no SDL dependency.
+
+This is static placement/collision validation, not yet rigid-body dynamics, gravity, fluids, cable simulation or thermal simulation. Those are separate future systems.
+
+## 7. Shared resource allocation
 
 All commercial services must reserve capacity through one resource-management authority. A CPU core, GPU, RAM range, storage pool, power budget, or network capacity must not be sold twice.
 
 Service modules describe demand and contract terms. The allocator validates and reserves capacity. Billing and SLA systems consume recorded usage and service events.
 
-## 7. Simulation time
+## 8. Simulation time
 
 The simulation clock is independent of wall-clock rendering. It advances in fixed-size steps, with a bounded catch-up count to avoid an unbounded update spiral on slower mobile devices.
 
 Rendering may interpolate between simulation states, but must not decide business outcomes.
 
-## 8. Android-first strategy
+## 9. Android-first strategy
 
 - Design touch interaction for phones and tablets from the beginning.
 - Scale visual quality, effects, draw distance, and simulation workload by device capability.
@@ -111,13 +121,13 @@ Rendering may interpolate between simulation states, but must not decide busines
 - Keep SDL3 app/window integration and Android lifecycle outside the simulation library.
 - Detect graphics capabilities at runtime; never assume a specific backend or feature set.
 
-## 9. Data-driven content
+## 10. Data-driven content
 
 Hardware and balance catalogs belong in versioned data files under `data/`, not hard-coded into simulation classes. Each record should have a stable identifier, source/provenance, release timing where relevant, and explicit compatibility data.
 
 Historical specifications must be verified from reliable sources. Unknown values should remain unknown rather than being fabricated.
 
-## 10. Testing strategy
+## 11. Testing strategy
 
 - Unit-test pure domain logic without a renderer.
 - Test compatibility and accounting invariants with deterministic fixtures.

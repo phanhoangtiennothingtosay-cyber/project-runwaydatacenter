@@ -8,7 +8,7 @@ Project Runway: Data Center is a mobile-first business and infrastructure simula
 
 ## Current milestone — Menu and settings
 
-The project now has an SDL3 application shell with a responsive main menu and settings screen. This is the first playable interface milestone; the campaign simulation and 3D world are not implemented yet.
+The project has an SDL3 application shell with a responsive main menu and settings screen. Native Linux builds/tests and the Android ARM64 debug APK have passed CI. The project is now beginning the platform-independent world and placement foundation; it is not a complete playable game yet.
 
 ### Implemented in this milestone
 - SDL3 3.4.22 pinned through CMake FetchContent
@@ -17,7 +17,9 @@ The project now has an SDL3 application shell with a responsive main menu and se
 - Mouse/touch input and basic keyboard navigation
 - Fullscreen, VSync, graphics preset, UI scale preference and FPS counter settings
 - Settings persistence through SDL's per-application preferences directory
+- Android ARM64 debug APK built successfully in GitHub Actions
 - Portable settings and menu state modules, separated from SDL rendering
+- UUIDv6 IDs, typed world hierarchy, metre-based AABB geometry and static placement validation
 
 Graphics preset and UI scale are stored for the adaptive 3D renderer and in-game HUD milestones. Fullscreen and VSync are applied by the SDL3 application shell.
 
@@ -60,7 +62,7 @@ On Windows, the executable may be under the active configuration directory, such
 
 ## Status and limitations
 
-The current milestone is a native SDL3 menu shell with an Android ARM64 application host under `platform/android/`. The campaign setup is explicitly a preview only; no fake save game is created. The graphics quality and UI scale values are persisted for later renderer/HUD integration. The Android APK still needs CI verification and real-device lifecycle/touch validation. In-game audio, the physical world, and the 3D renderer remain unimplemented.
+The menu/settings shell has passed native Linux build/tests and Android ARM64 APK packaging in CI. The New Campaign screen is still a preview and does not create a save. Graphics preset and UI scale are persisted for later renderer/HUD integration. Real-device touch and lifecycle QA remains outstanding. World implementation has started, but dynamic physics, 3D rendering, gameplay systems and the hardware catalogue are not complete.
 
 ## License
 

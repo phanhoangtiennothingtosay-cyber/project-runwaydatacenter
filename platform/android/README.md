@@ -40,4 +40,4 @@ The initial Android target is ARM64 only. Additional ABIs can be added after dev
 
 ## Current validation boundary
 
-A successful CI APK build verifies Android cross-compilation and packaging. It does not replace touch, pause/resume, back-button, surface-recreation and settings-persistence testing on physical Android devices.
+CI run #9 successfully built and uploaded the ARM64 debug APK. The package was inspected and contains both `libSDL3.so` and `libmain.so` under `lib/arm64-v8a/`. A successful CI APK build verifies Android cross-compilation and packaging; it does not replace touch, pause/resume, back-button, surface-recreation and settings-persistence testing on a physical Android device.

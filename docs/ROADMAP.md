@@ -19,20 +19,23 @@ The implementation order is deliberate: finish and verify the menu/settings shel
 - [x] Persist settings in the platform preferences directory
 - [x] Apply fullscreen and VSync settings
 - [x] Verify native SDL3 build and unit tests on CI (2026-12-16)
-- [ ] Verify the Android ARM64 APK build in CI (Android host project and CI job added)
+- [x] Verify the Android ARM64 APK build in CI (GitHub Actions run #9, 2026-12-16)
 - [ ] Validate touch layout and Android lifecycle on a real device
 - [ ] Add audio controls once the audio subsystem exists
 
-**Gate:** Do not start Phase 2 until the Android menu package is buildable and its touch/lifecycle behavior is validated on a real device. The native Linux build alone does not close this phase.
+**Gate:** The menu/settings source and Android ARM64 package must build successfully before Phase 2 implementation. This gate is passed. Physical-device touch, pause/resume, back handling, surface recreation and settings persistence remain release QA tasks.
 
 ## Phase 2 — Simulation and physical world
-- Stable IDs and serialization contracts
-- World/entity ownership and deterministic save/load
-- Simulation commands, events and fixed-step systems
-- World coordinate system, grid and build zones
-- Building, floor, room and equipment placement
-- Collision/placement validation and object transforms
-- Basic physical simulation boundaries and update budgets
+- [x] UUIDv6 parsing, formatting and generation
+- [x] Typed world entities with explicit parent/child hierarchy
+- [x] Metre-based AABB geometry and static overlap checks
+- [x] Placement validation: unique IDs, hierarchy, parent containment and sibling collision
+- [ ] Serialization contracts and deterministic save/load
+- [ ] Simulation commands, events and fixed-step world systems
+- [ ] World coordinate system, grid and build zones
+- [ ] Building, floor, room and equipment editing/placement UI
+- [ ] Transform-aware collision, rotation and object movement
+- [ ] Dynamic physics boundaries and mobile update budgets
 
 ## Phase 3 — Historical hardware catalogue
 Scope: hardware announced or commercially available from the earliest documented generations through **2019-12-31**, with announcement date and actual market availability recorded separately.

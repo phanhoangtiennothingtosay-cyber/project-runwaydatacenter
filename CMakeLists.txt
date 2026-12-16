@@ -28,10 +28,20 @@ endif()
 
 add_library(runway_engine
     src/core/SimulationClock.cpp
+    src/core/Uuid.cpp
     src/simulation/Simulation.cpp
 )
 target_include_directories(runway_engine PUBLIC include)
 target_link_libraries(runway_engine PUBLIC runway_build_options)
+
+add_library(runway_world
+    src/physics/Aabb.cpp
+    src/world/World.cpp
+)
+target_include_directories(runway_world PUBLIC include)
+target_link_libraries(runway_world
+    PUBLIC runway_engine runway_build_options
+)
 
 add_library(runway_settings
     src/settings/Settings.cpp
@@ -78,6 +88,7 @@ if(RUNWAY_FETCH_SDL)
         PUBLIC
             SDL3::SDL3
             runway_ui_state
+            runway_world
             runway_build_options
     )
 
