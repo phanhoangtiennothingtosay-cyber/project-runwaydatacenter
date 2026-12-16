@@ -10,8 +10,11 @@ jobs:
   linux:
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout
+      - name: Checkout main branch
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
 
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DRUNWAY_BUILD_TESTS=ON
