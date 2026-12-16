@@ -78,7 +78,9 @@ Each product record should include:
 - sources: source title, publisher, URL, publication/access date and fields supported by that source
 - confidence or per-field provenance; unknown values must be null/omitted rather than invented
 
-A sample schema will be added before population begins. Exact real-world specifications must be verified against manufacturer archives, manuals, datasheets, standards bodies or other reliable historical sources. Never fill missing values with guesses.
+The canonical schema is `data/hardware/schema/hardware-product.schema.json`; the initial index is `data/hardware/index.json`. Each product JSON record is independently traceable through `provenance.sources`, which lists the exact fields supported by each source. The initial source-backed seed set is intentionally small and is not an exhaustive historical inventory. Exact real-world specifications must be verified against manufacturer archives, manuals, datasheets, standards bodies or other reliable historical sources. Never fill missing values with guesses.
+
+The catalogue validator is `tools/validate_hardware_catalog.py`. It checks index/record consistency, stable ID uniqueness, required metadata, source provenance, valid JSON structure and the 2019-12-31 cutoff. The CI workflow runs it on every push and pull request.
 
 ## Historical simulation rules
 

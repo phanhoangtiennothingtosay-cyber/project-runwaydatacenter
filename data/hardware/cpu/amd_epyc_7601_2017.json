@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "amd.cpu.epyc-7601.2017",
+  "category": "cpu",
+  "subcategory": "server_processor",
+  "manufacturer": "AMD",
+  "product_name": "AMD EPYC 7601",
+  "model": "7601",
+  "variant": "first-generation EPYC (Naples)",
+  "lifecycle": {
+    "announced_at": "2017-06-20",
+    "released_at": "2017-06-20",
+    "first_customer_shipment_at": null,
+    "market_available_from": "2017-06-20",
+    "market_available_by": "2017-06-20",
+    "market_available_until": null,
+    "public_datasheet_date": null
+  },
+  "architecture": "AMD Zen (Naples)",
+  "process_node_nm": 14,
+  "form_factor": "server CPU package; SP3 platform",
+  "interfaces": [
+    "Infinity Fabric",
+    "PCI Express 3.0"
+  ],
+  "specifications": {
+    "cores": 32,
+    "threads": 64,
+    "base_frequency_GHz": 2.2,
+    "maximum_boost_frequency_GHz": 3.2,
+    "tdp_W": 180,
+    "memory_type": "DDR4",
+    "memory_channels": 8,
+    "pcie_generation": 3,
+    "pcie_lanes": 128
+  },
+  "compatibility": {
+    "socket": "SP3",
+    "platform_family": "first-generation AMD EPYC single-socket and dual-socket platforms",
+    "memory": [
+      "DDR4 ECC Registered"
+    ],
+    "notes": [
+      "Maximum RAM configuration depends on motherboard and DIMM population."
+    ]
+  },
+  "historical_pricing": [],
+  "provenance": {
+    "sources": [
+      {
+        "publisher": "AMD",
+        "title": "AMD Launches EPYC Server Processors to Power the World's Most Demanding Workloads",
+        "url": "https://ir.amd.com/news-events/press-releases/detail/772/amd-launches-epyc-server-processors-to-power-the-worlds-most-demanding-workloads",
+        "published_at": "2017-06-20",
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "launch date",
+          "EPYC 7601 32-core/64-thread configuration",
+          "2.2 GHz base clock",
+          "up to 3.2 GHz boost",
+          "180 W TDP",
+          "eight memory channels",
+          "DDR4 memory",
+          "128 PCIe 3.0 lanes"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "No launch price is entered because the source set used for this record does not establish a region-specific street price."
+    ]
+  }
+}

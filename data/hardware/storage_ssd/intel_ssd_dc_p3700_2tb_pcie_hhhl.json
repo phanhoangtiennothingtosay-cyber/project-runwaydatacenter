@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "intel.storage.ssd.dc-p3700-2tb-pcie-hhhl.2014",
+  "category": "storage_ssd",
+  "subcategory": "datacenter_nvme_ssd",
+  "manufacturer": "Intel",
+  "product_name": "Intel SSD DC P3700 Series",
+  "model": "DC P3700",
+  "variant": "2TB; PCIe add-in card, half-height half-length",
+  "lifecycle": {
+    "announced_at": "2014-06",
+    "released_at": "2014",
+    "first_customer_shipment_at": null,
+    "market_available_from": null,
+    "market_available_by": "2014",
+    "market_available_until": null,
+    "public_datasheet_date": "2014"
+  },
+  "architecture": "NAND flash SSD with NVMe controller",
+  "process_node_nm": null,
+  "form_factor": "PCIe HHHL add-in card",
+  "interfaces": [
+    "PCI Express 3.0 x4",
+    "NVMe"
+  ],
+  "specifications": {
+    "capacity_GB": 2000,
+    "drive_type": "enterprise datacenter SSD",
+    "endurance_rating_DWPD": 17
+  },
+  "compatibility": {
+    "host_interface": "PCIe 3.0 x4",
+    "protocol": "NVMe",
+    "form_factors": [
+      "2.5-inch 15mm U.2",
+      "PCIe HHHL AIC"
+    ],
+    "notes": [
+      "Check exact capacity/form-factor SKU before modelling physical dimensions and power."
+    ]
+  },
+  "historical_pricing": [],
+  "provenance": {
+    "sources": [
+      {
+        "publisher": "Intel",
+        "title": "Intel Solid State Drive Data Center Family for PCIe — Product Brief",
+        "url": "https://www.intel.com/content/dam/www/public/us/en/documents/product-briefs/ssd-dc-family-for-pcie-brief.pdf",
+        "published_at": "2014",
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "DC P3700 family",
+          "2TB capacity variant",
+          "NVMe and PCIe family",
+          "enterprise endurance up to 17 DWPD"
+        ]
+      },
+      {
+        "publisher": "Intel",
+        "title": "Intel SSD DC P3700 Product Specifications",
+        "url": "https://www.intel.com/content/www/us/en/products/details/memory-storage/solid-state-drives/data-center-ssds/dc-p3700-series.html",
+        "published_at": null,
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "P3700 series form factors and capacity variants"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "This record describes a 2TB PCIe AIC family variant rather than a single confirmed retail part number. Exact SKU-specific performance is intentionally omitted.",
+      "The source set establishes the product family in 2014 but not the exact first shipment date of the 2TB AIC variant."
+    ]
+  }
+}

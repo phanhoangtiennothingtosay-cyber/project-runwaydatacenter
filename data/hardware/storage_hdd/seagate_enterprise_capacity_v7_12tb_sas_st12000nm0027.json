@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "seagate.storage.hdd.enterprise-capacity-v7-12tb-sas-st12000nm0027.2017",
+  "category": "storage_hdd",
+  "subcategory": "enterprise_helium_sas_hdd",
+  "manufacturer": "Seagate",
+  "product_name": "Seagate Enterprise Capacity 3.5 HDD (Helium) Version 7",
+  "model": "ST12000NM0027",
+  "variant": "12TB; 512e; 12Gb/s SAS",
+  "lifecycle": {
+    "announced_at": null,
+    "released_at": "2017",
+    "first_customer_shipment_at": null,
+    "market_available_from": null,
+    "market_available_by": "2017-03",
+    "market_available_until": null,
+    "public_datasheet_date": "2017-03"
+  },
+  "architecture": "helium-sealed conventional magnetic recording HDD",
+  "process_node_nm": null,
+  "form_factor": "3.5-inch",
+  "interfaces": [
+    "SAS 12 Gb/s"
+  ],
+  "specifications": {
+    "capacity_TB": 12,
+    "spindle_speed_rpm": 7200,
+    "cache_MB": 256,
+    "sector_format": "512e",
+    "helium_sealed": true,
+    "hot_plug": true
+  },
+  "compatibility": {
+    "drive_bay": "3.5-inch hot-swap bay",
+    "controller": "12Gb/s SAS HBA or RAID controller",
+    "notes": [
+      "SAS drives require a SAS-compatible controller/backplane; a SATA-only controller is not sufficient."
+    ]
+  },
+  "historical_pricing": [],
+  "provenance": {
+    "sources": [
+      {
+        "publisher": "Seagate",
+        "title": "Enterprise Capacity 3.5 HDD (Helium) Version 7 — Data Sheet",
+        "url": "https://www.seagate.com/www-content/datasheets/pdfs/ent-cap-3-5-hdd-12tb-v7DS1925-2C-1704GB-en_AU.pdf",
+        "published_at": "2017-04",
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "12TB capacity",
+          "ST12000NM0027 SAS model",
+          "3.5-inch enterprise drive",
+          "helium sealed design",
+          "12Gb/s SAS interface"
+        ]
+      },
+      {
+        "publisher": "Seagate",
+        "title": "Enterprise Capacity 3.5 HDD v7 SAS Product Manual",
+        "url": "https://www.seagate.com/www-content/product-content/enterprise-hdd-fam/enterprise-capacity-3-5-v7/_shared/docs/100815205b.pdf",
+        "published_at": null,
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "SAS family features and capacities"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "The shared product manual PDF is labelled as the SATA variant; SAS model identification and interface are supported by the Seagate product data sheet.",
+      "An exact first retail sale date is not asserted."
+    ]
+  }
+}

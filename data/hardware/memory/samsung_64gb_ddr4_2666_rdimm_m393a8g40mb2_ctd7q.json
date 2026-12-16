@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "samsung.memory.ddr4-2666-64gb-rdimm-m393a8g40mb2-ctd7q",
+  "category": "memory",
+  "subcategory": "server_registered_dimm",
+  "manufacturer": "Samsung",
+  "product_name": "Samsung 64GB DDR4-2666 ECC Registered DIMM",
+  "model": "M393A8G40MB2-CTD7Q",
+  "variant": "64GB; 2Rx4; 288-pin RDIMM",
+  "lifecycle": {
+    "announced_at": null,
+    "released_at": null,
+    "first_customer_shipment_at": null,
+    "market_available_from": null,
+    "market_available_by": "2019-Q2",
+    "market_available_until": null,
+    "public_datasheet_date": null
+  },
+  "architecture": "DDR4 SDRAM",
+  "process_node_nm": null,
+  "form_factor": "288-pin DIMM",
+  "interfaces": [
+    "DDR4 memory channel"
+  ],
+  "specifications": {
+    "capacity_GB": 64,
+    "memory_type": "DDR4",
+    "data_rate_MT_s": 2666,
+    "rank_organization": "2Rx4",
+    "ecc": true,
+    "registered": true,
+    "voltage_V": 1.2,
+    "cas_latency_cycles": 19,
+    "pin_count": 288
+  },
+  "compatibility": {
+    "module_type": "RDIMM",
+    "platform_notes": [
+      "Must be supported by the CPU memory controller and motherboard QVL.",
+      "Do not mix RDIMM with UDIMM in the same memory channel/platform unless the platform manufacturer explicitly supports it."
+    ]
+  },
+  "historical_pricing": [],
+  "provenance": {
+    "sources": [
+      {
+        "publisher": "GIGABYTE",
+        "title": "MZ01-CE0 Server Motherboard QVL Test Report — 2019 Q2",
+        "url": "https://download.gigabyte.com/FileList/QVL/server_qvl_MZ01-CE1_v1.0.pdf?v=6664bdc904cb2f3c3c6ddd52cf65ddb0",
+        "published_at": "2019-Q2",
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "part number M393A8G40MB2-CTD7Q",
+          "Samsung module supplier",
+          "64GB capacity",
+          "DDR4",
+          "2Rx4",
+          "1.2V",
+          "2666 MT/s",
+          "ECC Registered",
+          "CL19",
+          "288-pin"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "The motherboard QVL proves compatibility/availability by 2019 Q2 but does not establish the module's first manufacture or sale date."
+    ]
+  }
+}

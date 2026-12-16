@@ -37,7 +37,7 @@ Graphics preset and UI scale are stored for the adaptive 3D renderer and in-game
 
 ## Planned game systems
 
-The historical hardware catalogue is inclusive through 2019-12-31 and explicitly includes server CPUs, GPUs/accelerators, RAM, HDDs, SSDs, storage controllers, complete systems and supporting components. See docs/HARDWARE_CATALOG_SPEC.md.
+The historical hardware catalogue is inclusive through 2019-12-31 and explicitly includes server CPUs, GPUs/accelerators, RAM, HDDs, SSDs, storage controllers, complete systems and supporting components. The initial seed set contains nine source-backed records, including the 1956 IBM RAMAC, Xeon/EPYC CPUs, Tesla V100/T4 accelerators, DDR4 ECC RDIMM, NVMe SSD and separate SATA/SAS enterprise HDD variants. See docs/HARDWARE_CATALOG_SPEC.md and data/hardware/README.md.
 
 The full sequence is recorded in docs/ROADMAP.md. The main next milestones are the simulation world/physics foundation, then the historical hardware catalogue and server assembly.
 

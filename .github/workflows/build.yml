@@ -36,6 +36,9 @@ jobs:
       - name: Test
         run: ctest --test-dir build --output-on-failure
 
+      - name: Validate historical hardware catalogue
+        run: python3 tools/validate_hardware_catalog.py
+
   android-arm64:
     runs-on: ubuntu-24.04
     steps:

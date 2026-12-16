@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "nvidia.gpu.tesla-v100-pcie-16gb.2017",
+  "category": "gpu",
+  "subcategory": "datacenter_compute_accelerator",
+  "manufacturer": "NVIDIA",
+  "product_name": "NVIDIA Tesla V100 PCIe",
+  "model": "Tesla V100",
+  "variant": "16GB HBM2; PCIe full-height/full-length",
+  "lifecycle": {
+    "announced_at": "2017-05",
+    "released_at": "2017",
+    "first_customer_shipment_at": null,
+    "market_available_from": null,
+    "market_available_by": "2017-07",
+    "market_available_until": null,
+    "public_datasheet_date": "2017-07"
+  },
+  "architecture": "NVIDIA Volta",
+  "process_node_nm": null,
+  "form_factor": "PCIe full-height/full-length, passive cooling",
+  "interfaces": [
+    "PCI Express 3.0 x16"
+  ],
+  "specifications": {
+    "cuda_cores": 5120,
+    "tensor_cores": 640,
+    "memory_capacity_GB": 16,
+    "memory_type": "HBM2",
+    "memory_bandwidth_GB_s": 900,
+    "fp64_TFLOPS": 7,
+    "fp32_TFLOPS": 14,
+    "tensor_TFLOPS": 112,
+    "interconnect_bandwidth_GB_s": 32,
+    "maximum_board_power_W": 250,
+    "ecc": true
+  },
+  "compatibility": {
+    "host_interface": "PCIe Gen3",
+    "cooling": "passive; requires suitable server airflow",
+    "software_stack": [
+      "CUDA",
+      "DirectCompute",
+      "OpenCL",
+      "OpenACC"
+    ]
+  },
+  "historical_pricing": [],
+  "provenance": {
+    "sources": [
+      {
+        "publisher": "NVIDIA",
+        "title": "Tesla V100 GPU Accelerator — July 2017 Datasheet",
+        "url": "https://images.nvidia.com/content/technologies/volta/pdf/437317-Volta-V100-DS-NV-US-WEB.pdf",
+        "published_at": "2017-07",
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "Volta architecture",
+          "5120 CUDA cores",
+          "16 GB HBM2",
+          "900 GB/s memory bandwidth",
+          "7 TFLOPS FP64",
+          "14 TFLOPS FP32",
+          "112 TFLOPS tensor performance",
+          "32 GB/s PCIe interconnect bandwidth",
+          "PCIe Gen3",
+          "250 W power",
+          "passive cooling"
+        ]
+      },
+      {
+        "publisher": "NVIDIA",
+        "title": "NVIDIA Tesla V100",
+        "url": "https://www.nvidia.com/en-gb/data-center/tesla-v100/",
+        "published_at": null,
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "V100 PCIe specifications and 16/32 GB HBM2 variants"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "The 2017 datasheet documents the 16 GB PCIe variant. This record does not assign an exact day of first retail availability.",
+      "The 2018 datasheet adds 32 GB variants; this record is specifically the 16 GB PCIe model and must not be conflated with SXM2."
+    ]
+  }
+}

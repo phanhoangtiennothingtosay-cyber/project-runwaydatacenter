@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "catalogue_scope": {
+    "start": "earliest-documented-generations",
+    "end": "2019-12-31",
+    "end_inclusive": true
+  },
+  "records": [
+    {
+      "id": "ibm.storage.hdd.model-350-ramac.1956",
+      "path": "data/hardware/storage_hdd/ibm_model_350_ramac_1956.json",
+      "category": "storage_hdd",
+      "manufacturer": "IBM",
+      "product_name": "IBM 350 Disk Storage Unit (RAMAC)",
+      "model": "350"
+    },
+    {
+      "id": "intel.cpu.xeon-platinum-8180.2017",
+      "path": "data/hardware/cpu/intel_xeon_platinum_8180_2017.json",
+      "category": "cpu",
+      "manufacturer": "Intel",
+      "product_name": "Intel Xeon Platinum 8180",
+      "model": "8180"
+    },
+    {
+      "id": "amd.cpu.epyc-7601.2017",
+      "path": "data/hardware/cpu/amd_epyc_7601_2017.json",
+      "category": "cpu",
+      "manufacturer": "AMD",
+      "product_name": "AMD EPYC 7601",
+      "model": "7601"
+    },
+    {
+      "id": "nvidia.gpu.tesla-v100-pcie-16gb.2017",
+      "path": "data/hardware/gpu/nvidia_tesla_v100_pcie_16gb_2017.json",
+      "category": "gpu",
+      "manufacturer": "NVIDIA",
+      "product_name": "NVIDIA Tesla V100 PCIe",
+      "model": "Tesla V100"
+    },
+    {
+      "id": "nvidia.gpu.tesla-t4.2018",
+      "path": "data/hardware/gpu/nvidia_tesla_t4_2018.json",
+      "category": "gpu",
+      "manufacturer": "NVIDIA",
+      "product_name": "NVIDIA Tesla T4",
+      "model": "Tesla T4"
+    },
+    {
+      "id": "samsung.memory.ddr4-2666-64gb-rdimm-m393a8g40mb2-ctd7q",
+      "path": "data/hardware/memory/samsung_64gb_ddr4_2666_rdimm_m393a8g40mb2_ctd7q.json",
+      "category": "memory",
+      "manufacturer": "Samsung",
+      "product_name": "Samsung 64GB DDR4-2666 ECC Registered DIMM",
+      "model": "M393A8G40MB2-CTD7Q"
+    },
+    {
+      "id": "intel.storage.ssd.dc-p3700-2tb-pcie-hhhl.2014",
+      "path": "data/hardware/storage_ssd/intel_ssd_dc_p3700_2tb_pcie_hhhl.json",
+      "category": "storage_ssd",
+      "manufacturer": "Intel",
+      "product_name": "Intel SSD DC P3700 Series",
+      "model": "DC P3700"
+    },
+    {
+      "id": "seagate.storage.hdd.enterprise-capacity-v7-12tb-sata-st12000nm0007.2017",
+      "path": "data/hardware/storage_hdd/seagate_enterprise_capacity_v7_12tb_sata_st12000nm0007.json",
+      "category": "storage_hdd",
+      "manufacturer": "Seagate",
+      "product_name": "Seagate Enterprise Capacity 3.5 HDD (Helium) Version 7",
+      "model": "ST12000NM0007"
+    },
+    {
+      "id": "seagate.storage.hdd.enterprise-capacity-v7-12tb-sas-st12000nm0027.2017",
+      "path": "data/hardware/storage_hdd/seagate_enterprise_capacity_v7_12tb_sas_st12000nm0027.json",
+      "category": "storage_hdd",
+      "manufacturer": "Seagate",
+      "product_name": "Seagate Enterprise Capacity 3.5 HDD (Helium) Version 7",
+      "model": "ST12000NM0027"
+    }
+  ],
+  "note": "This is an initial source-backed seed set, not an exhaustive inventory. Product records must remain independent and dated; fields without reliable evidence remain null or are omitted."
+}

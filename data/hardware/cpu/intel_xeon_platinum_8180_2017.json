@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "intel.cpu.xeon-platinum-8180.2017",
+  "category": "cpu",
+  "subcategory": "server_processor",
+  "manufacturer": "Intel",
+  "product_name": "Intel Xeon Platinum 8180",
+  "model": "8180",
+  "variant": "Skylake-SP; LGA3647",
+  "lifecycle": {
+    "announced_at": null,
+    "released_at": "2017-Q3",
+    "first_customer_shipment_at": null,
+    "market_available_from": "2017-Q3",
+    "market_available_by": "2017-Q3",
+    "market_available_until": null,
+    "public_datasheet_date": null
+  },
+  "architecture": "Intel Skylake-SP",
+  "process_node_nm": 14,
+  "form_factor": "LGA3647 package",
+  "interfaces": [
+    "UPI",
+    "PCI Express 3.0"
+  ],
+  "specifications": {
+    "cores": 28,
+    "threads": 56,
+    "base_frequency_GHz": 2.5,
+    "maximum_turbo_frequency_GHz": 3.8,
+    "last_level_cache_MB": 38.5,
+    "tdp_W": 205,
+    "memory_type": "DDR4",
+    "maximum_memory_speed_MT_s": 2666,
+    "memory_channels": 6,
+    "maximum_memory_capacity_GB": 768,
+    "pcie_generation": 3,
+    "pcie_lanes": 48,
+    "upi_links": 3
+  },
+  "compatibility": {
+    "socket": "FCLGA3647",
+    "memory": [
+      "DDR4 ECC Registered",
+      "DDR4 Load-Reduced DIMM"
+    ],
+    "platform_family": "Intel Xeon Scalable server platform"
+  },
+  "historical_pricing": [
+    {
+      "price_type": "launch_msrp",
+      "amount": 10009,
+      "currency": "USD",
+      "date": "2017-Q3",
+      "region": "United States",
+      "source_url": "https://www.intel.com/content/www/us/en/products/sku/120496/intel-xeon-platinum-8180-processor-38-5m-cache-2-50-ghz/specifications.html"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "publisher": "Intel",
+        "title": "Intel Xeon Platinum 8180 Processor — Specifications",
+        "url": "https://www.intel.com/content/www/us/en/products/sku/120496/intel-xeon-platinum-8180-processor-38-5m-cache-2-50-ghz/specifications.html",
+        "published_at": null,
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "processor generation/release period",
+          "14 nm",
+          "28 cores and 56 threads",
+          "2.50 GHz base and 3.80 GHz max turbo",
+          "38.5 MB cache",
+          "205 W TDP",
+          "DDR4-2666 six-channel memory",
+          "768 GB maximum memory",
+          "48 PCIe 3.0 lanes",
+          "LGA3647 socket",
+          "$10,009 recommended customer price"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "Recommended customer price is not necessarily the price paid by every region or system vendor.",
+      "The public specifications page gives the launch quarter; an exact first retail shipment date is not asserted."
+    ]
+  }
+}

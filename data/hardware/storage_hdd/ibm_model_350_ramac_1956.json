@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "ibm.storage.hdd.model-350-ramac.1956",
+  "category": "storage_hdd",
+  "subcategory": "magnetic_disk_drive",
+  "manufacturer": "IBM",
+  "product_name": "IBM 350 Disk Storage Unit (RAMAC)",
+  "model": "350",
+  "variant": "IBM 305 RAMAC configuration",
+  "lifecycle": {
+    "announced_at": "1956-09-04",
+    "released_at": "1956-09-04",
+    "first_customer_shipment_at": "1956-06",
+    "market_available_from": "1956-09-04",
+    "market_available_by": "1956-09-04",
+    "market_available_until": null,
+    "public_datasheet_date": null
+  },
+  "architecture": "rotating magnetic disk with movable read/write heads",
+  "process_node_nm": null,
+  "form_factor": "freestanding cabinet; 50 x 24-inch platters",
+  "interfaces": [
+    "proprietary IBM 305 RAMAC storage attachment"
+  ],
+  "specifications": {
+    "capacity_characters": 5000000,
+    "character_width_bits": 6,
+    "equivalent_capacity_decimal_MB": 3.75,
+    "platter_count": 50,
+    "platter_diameter_in": 24,
+    "spindle_speed_rpm": 1200,
+    "average_access_time_s": 0.6,
+    "maximum_access_time_s": 0.8,
+    "enclosure_height_ft": 5,
+    "enclosure_width_ft": 6,
+    "weight_note": "More than one ton including the separate air compressor required for operation."
+  },
+  "compatibility": {
+    "host_systems": [
+      "IBM 305 RAMAC"
+    ],
+    "other_RAMAC_generations": [
+      "IBM 650",
+      "IBM 1401",
+      "IBM 1410",
+      "IBM 7070"
+    ],
+    "attachment_type": "proprietary integrated system interface"
+  },
+  "historical_pricing": [],
+  "provenance": {
+    "sources": [
+      {
+        "publisher": "Computer History Museum",
+        "title": "1956: First commercial hard disk drive shipped",
+        "url": "https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/",
+        "published_at": null,
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "first commercial HDD shipment",
+          "June 1956 first customer shipment",
+          "5 million 6-bit characters",
+          "50 24-inch disks",
+          "1200 RPM",
+          "3.75 MB equivalent capacity",
+          "0.6 second average access time",
+          "physical cabinet dimensions and weight"
+        ]
+      },
+      {
+        "publisher": "Computer History Museum Archive",
+        "title": "IBM RAMAC oral history project — Introduction",
+        "url": "https://archive.computerhistory.org/resources/access/text/2010/02/102687896.05.01.acc.pdf#page=3",
+        "published_at": null,
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "commercial availability date September 4, 1956",
+          "IBM 305 RAMAC system context"
+        ]
+      },
+      {
+        "publisher": "Computer History Museum",
+        "title": "How Did RAMAC Work?",
+        "url": "https://www.computerhistory.org/revolution/memory-storage/8/238",
+        "published_at": null,
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "50 disks",
+          "24-inch disk diameter",
+          "0.6 second average access time"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "The museum distinguishes first customer shipment in June 1956 from the September 4, 1956 commercial announcement/availability milestone. Both dates are kept separately.",
+      "The 3.75 MB figure is an equivalent capacity derived from 5 million 6-bit characters; it is not a modern formatted byte-capacity specification."
+    ]
+  }
+}

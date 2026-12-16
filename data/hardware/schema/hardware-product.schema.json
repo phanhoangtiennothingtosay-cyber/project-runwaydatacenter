@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-runwaydatacenter.example/schemas/hardware-product.schema.json",
+  "title": "Project Runway Hardware Product Record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "category",
+    "manufacturer",
+    "product_name",
+    "specifications",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+([._-][a-z0-9]+)+$"
+    },
+    "category": {
+      "enum": [
+        "computer_system",
+        "cpu",
+        "gpu",
+        "accelerator",
+        "memory",
+        "storage_hdd",
+        "storage_ssd",
+        "storage_tape",
+        "storage_controller",
+        "storage_shelf",
+        "motherboard",
+        "network_adapter",
+        "power_supply",
+        "cooling",
+        "chassis",
+        "other"
+      ]
+    },
+    "subcategory": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "manufacturer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "variant": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "announced_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "released_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "first_customer_shipment_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "market_available_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "market_available_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "market_available_until": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "public_datasheet_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "architecture": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "process_node_nm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "form_factor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "specifications": {
+      "type": "object"
+    },
+    "compatibility": {
+      "type": "object"
+    },
+    "historical_pricing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "price_type",
+          "amount",
+          "currency",
+          "date",
+          "region",
+          "source_url"
+        ],
+        "properties": {
+          "price_type": {
+            "enum": [
+              "launch_msrp",
+              "list_price",
+              "lease_price",
+              "used_market"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "date": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "sources",
+        "uncertainties"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "publisher",
+              "title",
+              "url",
+              "supports"
+            ],
+            "properties": {
+              "publisher": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "published_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "accessed_at": {
+                "type": "string",
+                "format": "date"
+              },
+              "supports": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

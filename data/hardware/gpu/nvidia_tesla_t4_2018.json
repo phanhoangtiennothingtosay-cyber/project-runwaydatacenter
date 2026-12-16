@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "nvidia.gpu.tesla-t4.2018",
+  "category": "gpu",
+  "subcategory": "datacenter_inference_accelerator",
+  "manufacturer": "NVIDIA",
+  "product_name": "NVIDIA Tesla T4",
+  "model": "Tesla T4",
+  "variant": "16GB GDDR6; PCIe low-profile",
+  "lifecycle": {
+    "announced_at": "2018-09",
+    "released_at": "2018",
+    "first_customer_shipment_at": null,
+    "market_available_from": null,
+    "market_available_by": "2018-Q4",
+    "market_available_until": null,
+    "public_datasheet_date": "2018"
+  },
+  "architecture": "NVIDIA Turing",
+  "process_node_nm": null,
+  "form_factor": "PCIe low-profile, single-slot",
+  "interfaces": [
+    "PCI Express 3.0 x16"
+  ],
+  "specifications": {
+    "cuda_cores": 2560,
+    "tensor_cores": 320,
+    "memory_capacity_GB": 16,
+    "memory_type": "GDDR6",
+    "memory_bandwidth_GB_s": 320,
+    "fp32_TFLOPS": 8.1,
+    "fp16_TFLOPS": 65,
+    "int8_TOPS": 130,
+    "int4_TOPS": 260,
+    "maximum_board_power_W": 70
+  },
+  "compatibility": {
+    "host_interface": "PCIe Gen3",
+    "cooling": "passive; server airflow required",
+    "workload_focus": [
+      "AI inference",
+      "video transcoding",
+      "general-purpose datacenter acceleration"
+    ]
+  },
+  "historical_pricing": [],
+  "provenance": {
+    "sources": [
+      {
+        "publisher": "NVIDIA",
+        "title": "Inference Platforms for HPC Data Centers — Tesla T4 specifications",
+        "url": "https://www.nvidia.com/en-eu/deep-learning-ai/solutions/inference-platform/hpc/",
+        "published_at": null,
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "T4 FP32 8.1 TFLOPS",
+          "FP16 65 TFLOPS",
+          "INT8 130 TOPS",
+          "INT4 260 TOPS",
+          "16 GB memory",
+          "320 GB/s bandwidth",
+          "70 W power",
+          "low-profile PCIe form factor"
+        ]
+      },
+      {
+        "publisher": "NVIDIA",
+        "title": "NVIDIA Turing Architecture Whitepaper",
+        "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
+        "published_at": "2018",
+        "accessed_at": "2026-12-16",
+        "supports": [
+          "Turing architecture generation and Tensor Core technology"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "The available product page confirms specifications but not an exact first retail shipment date; market_available_by is therefore quarter-level only."
+    ]
+  }
+}
