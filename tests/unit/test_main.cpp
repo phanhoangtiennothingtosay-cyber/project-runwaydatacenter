@@ -6,6 +6,7 @@
 #include "runway/simulation/Simulation.hpp"
 #include "runway/ui/MenuController.hpp"
 #include "runway/ui/MenuLayout.hpp"
+#include "runway/world/BuildGrid.hpp"
 #include "runway/world/World.hpp"
 
 #include <chrono>
@@ -265,6 +266,41 @@ void test_world_hierarchy_and_placement() {
             "Server should be removable after its components");
 }
 
+void test_build_grid_coordinates_and_snapping() {
+    using namespace runway;
+
+    const world::BuildGrid grid{{0.0, 0.0, 0.0}, 0.5};
+    require(grid.is_valid(), "Positive finite build grid should be valid");
+
+    const auto cell = grid.cell_at({1.1, 2.26, -0.1});
+    require(cell.has_value(), "Finite position should map to a grid cell");
+    require(*cell == world::GridCell{2, 4, -1},
+            "Grid cell coordinates should use floor semantics, including negatives");
+
+    const auto cell_position = grid.cell_origin(*cell);
+    require(cell_position.has_value(), "Grid cell should map back to world coordinates");
+    require(*cell_position == math::Vec3{1.0, 2.0, -0.5},
+            "Grid cell origin should use the configured 0.5 m step");
+
+    const auto snapped = grid.snap_position({1.12, 2.26, -0.12});
+    require(snapped.has_value(), "Finite position should snap to the grid");
+    require(*snapped == math::Vec3{1.0, 2.5, 0.0},
+            "Position should snap to the nearest grid intersection");
+
+    const auto snapped_bounds = grid.snap_bounds({
+        {0.1, 0.1, 0.1},
+        {1.1, 1.1, 1.1}
+    });
+    require(snapped_bounds.has_value(), "Bounds should snap when dimensions remain positive");
+    require(snapped_bounds->min == math::Vec3{0.0, 0.0, 0.0} &&
+                snapped_bounds->max == math::Vec3{1.0, 1.0, 1.0},
+            "Bounds should align to grid intersections");
+
+    const world::BuildGrid invalid_grid{{0.0, 0.0, 0.0}, 0.0};
+    require(!invalid_grid.snap_position({1.0, 1.0, 1.0}).has_value(),
+            "Zero-size grid must reject snapping");
+}
+
 void test_world_save_load_round_trip() {
     using namespace runway;
 
@@ -404,6 +440,7 @@ int main() {
         test_aabb_geometry();
         test_world_hierarchy_and_placement();
         test_world_rejects_invalid_hierarchy_and_bounds();
+        test_build_grid_coordinates_and_snapping();
         test_world_save_load_round_trip();
         test_world_save_rejects_unknown_version();
     } catch (const std::exception& error) {

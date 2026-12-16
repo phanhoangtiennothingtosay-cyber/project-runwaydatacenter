@@ -36,6 +36,7 @@ target_link_libraries(runway_engine PUBLIC runway_build_options)
 
 add_library(runway_world
     src/physics/Aabb.cpp
+    src/world/BuildGrid.cpp
     src/world/World.cpp
 )
 target_include_directories(runway_world PUBLIC include)

@@ -34,7 +34,8 @@ The implementation order is deliberate: finish and verify the menu/settings shel
 - [x] Load-time validation of entity hierarchy, bounds and collisions
 - [ ] Crash-safe save replacement, save slots and migration tooling
 - [ ] Simulation commands, events and fixed-step world systems
-- [ ] World coordinate system, grid and build zones
+- [x] Metre-based world coordinates and configurable 3D build grid with snapping
+- [ ] Build zones and per-area construction rules
 - [ ] Building, floor, room and equipment editing/placement UI
 - [ ] Transform-aware collision, rotation and object movement
 - [ ] Dynamic physics boundaries and mobile update budgets

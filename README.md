@@ -21,6 +21,7 @@ The project has an SDL3 application shell with a responsive main menu and settin
 - Portable settings and menu state modules, separated from SDL rendering
 - UUIDv6 IDs, typed world hierarchy, metre-based AABB geometry and static placement validation
 - Versioned binary world save/load with deterministic entity ordering and load-time validation
+- Configurable 3D build grid with metre-based cell coordinates and position/bounds snapping
 
 Graphics preset and UI scale are stored for the adaptive 3D renderer and in-game HUD milestones. Fullscreen and VSync are applied by the SDL3 application shell.
 

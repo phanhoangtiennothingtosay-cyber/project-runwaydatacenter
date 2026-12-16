@@ -97,7 +97,7 @@ These are domain boundaries, not a mandate to create empty code for every future
 
 The world module owns typed entities: land plots, buildings, floors, rooms, racks, servers and hardware components. Each entity has a stable UUID and metre-based axis-aligned bounds, with Y as the vertical axis.
 
-Placement validates ID uniqueness, parent/child type rules, containment within the parent, and overlap with blocking siblings. Face-touching bounds are permitted, allowing adjacent objects without a false collision. The physics module contains pure geometry and has no SDL dependency.
+Placement validates ID uniqueness, parent/child type rules, containment within the parent, and overlap with blocking siblings. Face-touching bounds are permitted, allowing adjacent objects without a false collision. A configurable metre-based 3D build grid maps positions to cells and snaps positions/bounds to grid intersections. The physics module contains pure geometry and has no SDL dependency.
 
 This is static placement/collision validation, not yet rigid-body dynamics, gravity, fluids, cable simulation or thermal simulation. Those are separate future systems.
 
