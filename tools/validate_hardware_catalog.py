@@ -3,9 +3,11 @@
 
 from __future__ import annotations
 
+import calendar
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -46,6 +48,38 @@ def load_json(path: Path) -> Any:
             return json.load(stream)
     except (OSError, json.JSONDecodeError) as exc:
         fail(f"{path.relative_to(ROOT)}: invalid or unreadable JSON: {exc}")
+
+
+def date_bounds(value: str) -> tuple[date, date]:
+    """Return inclusive start/end bounds for YYYY, YYYY-MM, YYYY-MM-DD or YYYY-Qn."""
+    quarter_match = re.fullmatch(r"(\\d{4})-Q([1-4])", value)
+    if quarter_match:
+        year = int(quarter_match.group(1))
+        quarter = int(quarter_match.group(2))
+        first_month = ((quarter - 1) * 3) + 1
+        last_month = first_month + 2
+        return date(year, first_month, 1), date(
+            year, last_month, calendar.monthrange(year, last_month)[1]
+        )
+
+    month_match = re.fullmatch(r"(\\d{4})-(\\d{2})", value)
+    if month_match:
+        year = int(month_match.group(1))
+        month = int(month_match.group(2))
+        return date(year, month, 1), date(year, month, calendar.monthrange(year, month)[1])
+
+    day_match = re.fullmatch(r"(\\d{4})-(\\d{2})-(\\d{2})", value)
+    if day_match:
+        parsed = date.fromisoformat(value)
+        return parsed, parsed
+
+    year_match = re.fullmatch(r"(\\d{4})", value)
+    if year_match:
+        year = int(year_match.group(1))
+        return date(year, 1, 1), date(year, 12, 31)
+
+    fail(f"Unsupported date precision: {value}")
+    raise AssertionError("unreachable")
 
 
 def validate() -> int:
@@ -117,10 +151,14 @@ def validate() -> int:
         if missing_lifecycle:
             fail(f"{relative_path}: lifecycle missing keys: {sorted(missing_lifecycle)}")
 
+        cutoff_date = date.fromisoformat(CUTOFF)
         for date_key in ("market_available_from", "market_available_by"):
             date_value = lifecycle.get(date_key)
-            if date_value is not None and date_value > CUTOFF:
-                fail(f"{relative_path}: {date_key} is after the 2019-12-31 cutoff.")
+            if date_value is not None:
+                start_date, end_date = date_bounds(date_value)
+                compared_date = start_date if date_key == "market_available_from" else end_date
+                if compared_date > cutoff_date:
+                    fail(f"{relative_path}: {date_key} is after the 2019-12-31 cutoff.")
 
         provenance = record["provenance"]
         if REQUIRED_PROVENANCE_KEYS - provenance.keys():
