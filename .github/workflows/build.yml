@@ -16,7 +16,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
             libxfixes-dev libxi-dev libxss-dev libxkbcommon-dev \
-            libwayland-dev libwayland-egl-backend-dev \
+            libxtst-dev libwayland-dev libwayland-egl-backend-dev \
             libegl1-mesa-dev libgles2-mesa-dev
 
       - name: Download source snapshot
