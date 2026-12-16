@@ -88,7 +88,6 @@ if(RUNWAY_FETCH_SDL)
         PUBLIC
             SDL3::SDL3
             runway_ui_state
-            runway_world
             runway_build_options
     )
 
@@ -130,6 +129,7 @@ if(RUNWAY_BUILD_TESTS)
             runway_engine
             runway_settings
             runway_ui_state
+            runway_world
             runway_build_options
     )
     add_test(NAME runway_unit_tests COMMAND runway_tests)
